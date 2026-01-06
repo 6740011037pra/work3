@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Flip Card Gallery</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+ 
+    .card {
+      perspective: 1000px; 
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      transform-style: preserve-3d;
+      transition: transform 0.7s ease;
+      cursor: pointer;
+    }
+
+  
+    .card:hover .card-inner,
+    .card:focus-within .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card-front {
+      background: #ffffff;
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #BBE0EF, #0e67a3);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .card-back h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .card-back p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
+    .card-back button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #071d65;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-back button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.6rem; }
+      .card-inner { aspect-ratio: 1 / 1.2; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 1rem; }
+      .gallery { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <h1>แกลเลอรีการ์ดพลิกอาชีพ 3D</h1>
+
+  <div class="gallery">
+    <div class="card" tabindex="0">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://i.pinimg.com/736x/1c/9f/a1/1c9fa10975db5e460c20eb538f1a31b2.jpg" alt="ภาพที่ 1" />
+        </div>
+        <div class="card-face card-back">
+          <h3>software developer</h3>
+          <p>นักพัฒนาซอฟต์แวร์</p>
+          <a href="https://th.wikipedia.org/wiki/%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%8B%E0%B8%AD%E0%B8%9F%E0%B8%95%E0%B9%8C%E0%B9%81%E0%B8%A7%E0%B8%A3%E0%B9%8C" target="_blank" rel="noopener noreferrer" class="more-link"><button>ดูเพิ่มเติม</button></a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://i.pinimg.com/1200x/14/1c/53/141c53a3c275cd145adca72044ab077b.jpg" alt="ภาพที่ 2" />
+        </div>
+        <div class="card-face card-back">
+          <h3>UX/UI Designer</h3>
+          <p> นักออกแบบ UX และ UI </p>
+          <a href="https://talkatalka.com/blog/what-is-ux-ui-design/"
+          target="_blank" rel="noopener noreferrer" ><button>ดูเพิ่มเติม</button></a>
+        </div>
+      </div>
+    </div>
+
+<div class="card" tabindex="0">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://i.pinimg.com/1200x/d9/1c/cd/d91ccdf1e658220e47a40f7af2dd2a74.jpg" alt="ภาพที่ " />
+        </div>
+        <div class="card-face card-back">
+          <h3>System Analyst ( SA )</h3>
+          <p>  ผู้วิเคราะห์ระบบ </p>
+          <a href="https://www.grpasc.com/th/blog-detail/system-analyst-(-sa-)-%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3-%E0%B8%A1%E0%B8%B5%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%87"
+          target="_blank" rel="noopener noreferrer" ><button>ดูเพิ่มเติม</button></a>
+        </div>
+      </div>
+    </div>
+
+<div class="card" tabindex="0">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://i.pinimg.com/736x/29/5a/94/295a9452d40ef289c3b93bdb52bf0724.jpg" alt="ภาพที่ 4" />
+        </div>
+        <div class="card-face card-back">
+          <h3>Data Analyst หรือ DA</h3>
+          <p>นักวิเคราะห์ข้อมูล</p>
+          <a href="https://www.ert.co.th/what-is-data-analyst/"
+          target="_blank" rel="noopener noreferrer" ><button>ดูเพิ่มเติม</button></a>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+</body>
+</html>
